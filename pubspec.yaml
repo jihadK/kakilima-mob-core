@@ -1,0 +1,45 @@
+name: kakilima_core
+description: "Paket bersama KAKI LIMA: tema Gerobak Hangat, konfigurasi environment, klien API, model & error dasar."
+version: 0.2.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  dio: ^5.11.1
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  flutter_secure_storage: ^11.2.0
+  flutter_svg: ^2.6.0
+  flutter_timezone: ^5.1.1
+  material_ui: ^1.14.0
+  package_info_plus: ^10.2.2
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  assets:
+    - assets/illustrations/
+
+  # Plus Jakarta Sans (OFL 1.1, assets/fonts/plus_jakarta_sans/OFL.txt) dibundel
+  # agar tampil benar walau HP offline. Dipakai sebagai
+  # TextStyle(fontFamily: 'PlusJakartaSans', package: 'kakilima_core').
+  fonts:
+    - family: PlusJakartaSans
+      fonts:
+        - asset: assets/fonts/plus_jakarta_sans/PlusJakartaSans-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/plus_jakarta_sans/PlusJakartaSans-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/plus_jakarta_sans/PlusJakartaSans-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/plus_jakarta_sans/PlusJakartaSans-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/plus_jakarta_sans/PlusJakartaSans-ExtraBold.ttf
+          weight: 800
