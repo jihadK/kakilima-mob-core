@@ -31,6 +31,8 @@ const ErrorCode _$OTP_KEDALUWARSA = const ErrorCode._('OTP_KEDALUWARSA');
 const ErrorCode _$SUDAH_TERDAFTAR_PEDAGANG =
     const ErrorCode._('SUDAH_TERDAFTAR_PEDAGANG');
 const ErrorCode _$NAMA_BELUM_DIISI = const ErrorCode._('NAMA_BELUM_DIISI');
+const ErrorCode _$KONTAK_TIDAK_TERSEDIA =
+    const ErrorCode._('KONTAK_TIDAK_TERSEDIA');
 const ErrorCode _$unknownDefaultOpenApi =
     const ErrorCode._('unknownDefaultOpenApi');
 
@@ -78,6 +80,8 @@ ErrorCode _$valueOf(String name) {
       return _$SUDAH_TERDAFTAR_PEDAGANG;
     case 'NAMA_BELUM_DIISI':
       return _$NAMA_BELUM_DIISI;
+    case 'KONTAK_TIDAK_TERSEDIA':
+      return _$KONTAK_TIDAK_TERSEDIA;
     case 'unknownDefaultOpenApi':
       return _$unknownDefaultOpenApi;
     default:
@@ -107,6 +111,7 @@ final BuiltSet<ErrorCode> _$values = BuiltSet<ErrorCode>(const <ErrorCode>[
   _$OTP_KEDALUWARSA,
   _$SUDAH_TERDAFTAR_PEDAGANG,
   _$NAMA_BELUM_DIISI,
+  _$KONTAK_TIDAK_TERSEDIA,
   _$unknownDefaultOpenApi,
 ]);
 
@@ -133,6 +138,7 @@ class _$ErrorCodeMeta {
   ErrorCode get OTP_KEDALUWARSA => _$OTP_KEDALUWARSA;
   ErrorCode get SUDAH_TERDAFTAR_PEDAGANG => _$SUDAH_TERDAFTAR_PEDAGANG;
   ErrorCode get NAMA_BELUM_DIISI => _$NAMA_BELUM_DIISI;
+  ErrorCode get KONTAK_TIDAK_TERSEDIA => _$KONTAK_TIDAK_TERSEDIA;
   ErrorCode get unknownDefaultOpenApi => _$unknownDefaultOpenApi;
   ErrorCode valueOf(String name) => _$valueOf(name);
   BuiltSet<ErrorCode> get values => _$values;
@@ -168,6 +174,7 @@ class _$ErrorCodeSerializer implements PrimitiveSerializer<ErrorCode> {
     'OTP_KEDALUWARSA': 'OTP_KEDALUWARSA',
     'SUDAH_TERDAFTAR_PEDAGANG': 'SUDAH_TERDAFTAR_PEDAGANG',
     'NAMA_BELUM_DIISI': 'NAMA_BELUM_DIISI',
+    'KONTAK_TIDAK_TERSEDIA': 'KONTAK_TIDAK_TERSEDIA',
     'unknownDefaultOpenApi': 'unknown_default_open_api',
   };
   static const Map<Object, String> _fromWire = const <Object, String>{
@@ -192,6 +199,7 @@ class _$ErrorCodeSerializer implements PrimitiveSerializer<ErrorCode> {
     'OTP_KEDALUWARSA': 'OTP_KEDALUWARSA',
     'SUDAH_TERDAFTAR_PEDAGANG': 'SUDAH_TERDAFTAR_PEDAGANG',
     'NAMA_BELUM_DIISI': 'NAMA_BELUM_DIISI',
+    'KONTAK_TIDAK_TERSEDIA': 'KONTAK_TIDAK_TERSEDIA',
     'unknown_default_open_api': 'unknownDefaultOpenApi',
   };
 

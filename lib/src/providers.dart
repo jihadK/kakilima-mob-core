@@ -6,6 +6,8 @@ import 'api/kl_api.dart';
 import 'config/kl_app_config.dart';
 import 'config/kl_env.dart';
 import 'network/kl_dio.dart';
+import 'screens/kl_update_required_screen.dart'
+    show KlUrlOpener, klOpenExternal;
 import 'storage/token_storage.dart';
 
 /// Konfigurasi environment (dari `--dart-define` / flavor).
@@ -88,3 +90,6 @@ final klAppConfigRepositoryProvider = Provider<KlAppConfigRepository>(
     clientInfo: ref.watch(klClientInfoProvider),
   ),
 );
+
+/// Pembuka tautan luar (Google Maps, Play Store, dialer). Diganti di test.
+final klUrlOpenerProvider = Provider<KlUrlOpener>((ref) => klOpenExternal);

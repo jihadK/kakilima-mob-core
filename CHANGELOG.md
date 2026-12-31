@@ -1,3 +1,12 @@
+## 0.3.0
+
+* Klien `kakilima_api` di-generate ulang dari spec OpenAPI 0.4.0 (PLAN-03 Tahap A): `JelajahApi` (E30 `searchNearbySellers`, E31 `getSeller`) beserta model `SellerNearby`, `SellerDetail`, `SellerSpot`, `Product`, dll.
+* `klDirectionsUri(lat, lng)`: tautan rute Google Maps universal (tanpa kunci API).
+* `KlSellingStatusTone` (ekstensi `SellingStatus`): nada badge BERJUALAN hijau, ISTIRAHAT kuning, lainnya abu; `isSelling`.
+* Widget baru `KlSkeleton` dan `showKlToast`; `KlStatusBadge` mendapat `pulse` (mati bila reduce-motion) dan `large`, label kini dipotong rapi.
+* `klUrlOpenerProvider` agar pembukaan tautan luar bisa diganti di uji.
+* Data contoh uji (`testing.dart`): `klSampleNearbyRow`, `klSampleNearbyLiveKeliling`, `klSampleNearbyResponse`, `klSampleSpot`, `klSampleSellerDetailResponse`.
+
 ## 0.2.0
 
 * Pindah ke Flutter 3.50.4 / Dart 3.14: `environment.sdk ^3.14.0`, `flutter >=3.50.0`.

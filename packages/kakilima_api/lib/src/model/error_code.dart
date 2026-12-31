@@ -54,6 +54,8 @@ class ErrorCode extends EnumClass {
   static const ErrorCode SUDAH_TERDAFTAR_PEDAGANG = _$SUDAH_TERDAFTAR_PEDAGANG;
   @BuiltValueEnumConst(wireName: r'NAMA_BELUM_DIISI')
   static const ErrorCode NAMA_BELUM_DIISI = _$NAMA_BELUM_DIISI;
+  @BuiltValueEnumConst(wireName: r'KONTAK_TIDAK_TERSEDIA')
+  static const ErrorCode KONTAK_TIDAK_TERSEDIA = _$KONTAK_TIDAK_TERSEDIA;
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api', fallback: true)
   static const ErrorCode unknownDefaultOpenApi = _$unknownDefaultOpenApi;
 

@@ -9,6 +9,7 @@ import 'package:kakilima_api/src/auth/api_key_auth.dart';
 import 'package:kakilima_api/src/auth/basic_auth.dart';
 import 'package:kakilima_api/src/auth/bearer_auth.dart';
 import 'package:kakilima_api/src/auth/oauth.dart';
+import 'package:kakilima_api/src/api/jelajah_api.dart';
 import 'package:kakilima_api/src/api/masuk_api.dart';
 import 'package:kakilima_api/src/api/notifikasi_api.dart';
 import 'package:kakilima_api/src/api/pendaftaran_pedagang_api.dart';
@@ -135,6 +136,12 @@ class KakilimaApi {
           .apiKeys
           .remove(name);
     }
+  }
+
+  /// Get JelajahApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  JelajahApi getJelajahApi() {
+    return JelajahApi(dio, serializers);
   }
 
   /// Get MasukApi instance, base route and serializer can be overridden by a given but be careful,

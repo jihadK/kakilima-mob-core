@@ -23,9 +23,11 @@ import 'package:kakilima_api/src/model/area_level.dart';
 import 'package:kakilima_api/src/model/area_list_response.dart';
 import 'package:kakilima_api/src/model/auth_token_data.dart';
 import 'package:kakilima_api/src/model/auth_token_response.dart';
+import 'package:kakilima_api/src/model/browse_category.dart';
 import 'package:kakilima_api/src/model/category.dart';
 import 'package:kakilima_api/src/model/category_list_response.dart';
 import 'package:kakilima_api/src/model/category_ref.dart';
+import 'package:kakilima_api/src/model/completion.dart';
 import 'package:kakilima_api/src/model/day_time_value.dart';
 import 'package:kakilima_api/src/model/device_delete_body.dart';
 import 'package:kakilima_api/src/model/device_platform.dart';
@@ -35,6 +37,7 @@ import 'package:kakilima_api/src/model/device_registered_response.dart';
 import 'package:kakilima_api/src/model/error_code.dart';
 import 'package:kakilima_api/src/model/error_response.dart';
 import 'package:kakilima_api/src/model/health_response.dart';
+import 'package:kakilima_api/src/model/lat_lng.dart';
 import 'package:kakilima_api/src/model/logout_body.dart';
 import 'package:kakilima_api/src/model/me.dart';
 import 'package:kakilima_api/src/model/me_response.dart';
@@ -48,18 +51,35 @@ import 'package:kakilima_api/src/model/otp_request_data.dart';
 import 'package:kakilima_api/src/model/otp_request_response.dart';
 import 'package:kakilima_api/src/model/otp_verify_body.dart';
 import 'package:kakilima_api/src/model/param_value.dart';
+import 'package:kakilima_api/src/model/presence.dart';
+import 'package:kakilima_api/src/model/product.dart';
+import 'package:kakilima_api/src/model/product_list_meta.dart';
+import 'package:kakilima_api/src/model/product_list_response.dart';
 import 'package:kakilima_api/src/model/reason_group.dart';
 import 'package:kakilima_api/src/model/reason_option.dart';
 import 'package:kakilima_api/src/model/reason_option_list_response.dart';
 import 'package:kakilima_api/src/model/registration_channel.dart';
 import 'package:kakilima_api/src/model/role.dart';
+import 'package:kakilima_api/src/model/schedule_today.dart';
+import 'package:kakilima_api/src/model/seller_contact.dart';
+import 'package:kakilima_api/src/model/seller_contact_response.dart';
+import 'package:kakilima_api/src/model/seller_delivery.dart';
+import 'package:kakilima_api/src/model/seller_detail.dart';
+import 'package:kakilima_api/src/model/seller_detail_response.dart';
+import 'package:kakilima_api/src/model/seller_nearby.dart';
+import 'package:kakilima_api/src/model/seller_nearby_meta.dart';
+import 'package:kakilima_api/src/model/seller_nearby_response.dart';
 import 'package:kakilima_api/src/model/seller_registration.dart';
 import 'package:kakilima_api/src/model/seller_registration_response.dart';
 import 'package:kakilima_api/src/model/seller_registration_result.dart';
 import 'package:kakilima_api/src/model/seller_registration_result_response.dart';
+import 'package:kakilima_api/src/model/seller_spot.dart';
 import 'package:kakilima_api/src/model/seller_summary.dart';
 import 'package:kakilima_api/src/model/seller_type.dart';
+import 'package:kakilima_api/src/model/selling_mode.dart';
 import 'package:kakilima_api/src/model/selling_status.dart';
+import 'package:kakilima_api/src/model/spot_ref.dart';
+import 'package:kakilima_api/src/model/spot_schedule.dart';
 import 'package:kakilima_api/src/model/status_reason.dart';
 import 'package:kakilima_api/src/model/timezone_id.dart';
 import 'package:kakilima_api/src/model/timezone_info.dart';
@@ -82,9 +102,11 @@ part 'serializers.g.dart';
   AreaListResponse,
   AuthTokenData,
   AuthTokenResponse,
+  BrowseCategory,
   Category,
   CategoryListResponse,
   CategoryRef,
+  Completion,
   DayTimeValue,
   DeviceDeleteBody,
   DevicePlatform,
@@ -94,6 +116,7 @@ part 'serializers.g.dart';
   ErrorCode,
   ErrorResponse,
   HealthResponse,
+  LatLng,
   LogoutBody,
   Me,
   MeResponse,
@@ -107,18 +130,35 @@ part 'serializers.g.dart';
   OtpRequestResponse,
   OtpVerifyBody,
   ParamValue,
+  Presence,
+  Product,
+  ProductListMeta,
+  ProductListResponse,
   ReasonGroup,
   ReasonOption,
   ReasonOptionListResponse,
   RegistrationChannel,
   Role,
+  ScheduleToday,
+  SellerContact,
+  SellerContactResponse,
+  SellerDelivery,
+  SellerDetail,
+  SellerDetailResponse,
+  SellerNearby,
+  SellerNearbyMeta,
+  SellerNearbyResponse,
   SellerRegistration,
   SellerRegistrationResponse,
   SellerRegistrationResult,
   SellerRegistrationResultResponse,
+  SellerSpot,
   SellerSummary,
   SellerType,
+  SellingMode,
   SellingStatus,
+  SpotRef,
+  SpotSchedule,
   StatusReason,
   TimezoneId,
   TimezoneInfo,
@@ -143,24 +183,28 @@ Serializers serializers = (_$serializers.toBuilder()
         () => ListBuilder<Notification>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(Area)]),
-        () => ListBuilder<Area>(),
+        const FullType(BuiltList, [FullType(SellerNearby)]),
+        () => ListBuilder<SellerNearby>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(SellerSpot)]),
+        () => ListBuilder<SellerSpot>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(Product)]),
+        () => ListBuilder<Product>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltList, [FullType(Role)]),
         () => ListBuilder<Role>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(String)]),
-        () => ListBuilder<String>(),
-      )
-      ..addBuilderFactory(
         const FullType(BuiltList, [FullType(Category)]),
         () => ListBuilder<Category>(),
       )
       ..addBuilderFactory(
-        const FullType(BuiltList, [FullType(ReasonOption)]),
-        () => ListBuilder<ReasonOption>(),
+        const FullType(BuiltList, [FullType(SpotSchedule)]),
+        () => ListBuilder<SpotSchedule>(),
       )
       ..addBuilderFactory(
         const FullType(BuiltMap, [
@@ -168,6 +212,22 @@ Serializers serializers = (_$serializers.toBuilder()
           FullType(BuiltList, [FullType(String)])
         ]),
         () => MapBuilder<String, BuiltList<String>>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(int)]),
+        () => ListBuilder<int>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(Area)]),
+        () => ListBuilder<Area>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(String)]),
+        () => ListBuilder<String>(),
+      )
+      ..addBuilderFactory(
+        const FullType(BuiltList, [FullType(ReasonOption)]),
+        () => ListBuilder<ReasonOption>(),
       )
       ..add(const OneOfSerializer())
       ..add(const AnyOfSerializer())

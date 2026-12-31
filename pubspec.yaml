@@ -1,6 +1,6 @@
 name: kakilima_core
 description: "Paket bersama KAKI LIMA: tema Gerobak Hangat, konfigurasi environment, klien API, model & error dasar."
-version: 0.2.0
+version: 0.3.0
 publish_to: none
 
 environment:
