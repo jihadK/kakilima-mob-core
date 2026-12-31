@@ -22,7 +22,11 @@ abstract final class KlPalette {
   static const textDisabled = Color(0xFFA8978A);
   static const ink = Color(0xFF2A1D14);
   static const heroTop = Color(0xFFFFE4CC);
-  static const heroGradient = [Color(0xFFFFE4CC), Color(0xFFFFEFE0), Color(0xFFFFF8F0)];
+  static const heroGradient = [
+    Color(0xFFFFE4CC),
+    Color(0xFFFFEFE0),
+    Color(0xFFFFF8F0),
+  ];
 
   // §2.1 — gelap
   static const primaryDark = Color(0xFFFB923C);

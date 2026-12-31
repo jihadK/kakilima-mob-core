@@ -47,3 +47,6 @@ dart_define/*.json
 !dart_define/*.example.json
 # Override lokal kakilima_core (lihat README core)
 pubspec_overrides.yaml
+
+# Klien hasil generate: lock & cache lokal
+packages/kakilima_api/pubspec.lock

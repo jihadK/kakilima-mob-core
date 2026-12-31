@@ -17,11 +17,7 @@ class KlCartIllustration extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ExcludeSemantics(
-      child: SvgPicture.asset(
-        assetPath,
-        width: width,
-        fit: BoxFit.contain,
-      ),
+      child: SvgPicture.asset(assetPath, width: width, fit: BoxFit.contain),
     );
   }
 }

@@ -1,0 +1,6 @@
+# Disalin ke packages/kakilima_api/.openapi-generator-ignore oleh tool/generate_api.sh.
+# Dokumentasi & test contoh hasil generator tidak dipakai.
+doc/**
+test/**
+README.md
+.gitignore

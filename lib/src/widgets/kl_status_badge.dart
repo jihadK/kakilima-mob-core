@@ -11,10 +11,8 @@ class KlStatusBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final style = Theme.of(context).textTheme.labelMedium?.copyWith(
-          color: tone.foreground,
-          fontWeight: FontWeight.w700,
-        );
+    final style = Theme.of(context).textTheme.labelMedium
+        ?.copyWith(color: tone.foreground, fontWeight: FontWeight.w700);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(

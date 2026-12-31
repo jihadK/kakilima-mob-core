@@ -2,18 +2,22 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 
-/// Jenis kegagalan, dipakai layar untuk memilih tampilan (error / offline / login ulang).
+import '../api/kl_api.dart';
+
+/// Jenis kegagalan, dipakai layar untuk memilih tampilan (error / offline / login ulang / H12 / H13).
 enum KlErrorKind {
   offline,
   timeout,
-  unauthorized, // 401 BELUM_MASUK
-  forbidden, // 403 TIDAK_DIIZINKAN / AKUN_DINONAKTIFKAN
+  unauthorized, // 401 BELUM_MASUK -> gerbang login (H02)
+  accountDisabled, // 403 AKUN_DINONAKTIFKAN -> H12
+  forbidden, // 403 TIDAK_DIIZINKAN
   notFound, // 404
   conflict, // 409 TRANSISI_TIDAK_SAH
+  expired, // 410 OTP_KEDALUWARSA
   payloadTooLarge, // 413
-  validation, // 422
-  updateRequired, // 426
-  tooManyRequests, // 429
+  validation, // 422 (lihat juga [KlApiException.isAppConflict])
+  updateRequired, // 426 PERLU_PEMBARUAN -> H13
+  tooManyRequests, // 429 (+ retryAfter)
   server, // 5xx
   cancelled,
   unknown,
@@ -26,9 +30,12 @@ abstract final class KlErrorMessages {
       'Tidak ada koneksi internet. Periksa sinyal lalu coba lagi.';
   static const timeout = 'Koneksi lambat. Coba lagi sebentar lagi.';
   static const unauthorized = 'Sesi Anda sudah berakhir. Silakan masuk lagi.';
+  static const accountDisabled =
+      'Akun Anda dinonaktifkan. Hubungi Admin KAKI LIMA.';
   static const forbidden = 'Anda tidak punya akses untuk aksi ini.';
   static const notFound = 'Data tidak ditemukan.';
   static const conflict = 'Status tidak bisa diubah dari kondisi sekarang.';
+  static const expired = 'Kode sudah tidak berlaku. Minta kode baru.';
   static const payloadTooLarge = 'Ukuran foto maksimal 5 MB.';
   static const validation = 'Periksa kembali isian Anda.';
   static const updateRequired =
@@ -40,8 +47,8 @@ abstract final class KlErrorMessages {
   static const unknown = 'Maaf, terjadi gangguan. Coba lagi.';
 }
 
-/// Error API terpadu dari format PLAN-01 §7.1:
-/// `{"message": "...", "code": "KODE", "errors": {"field": ["pesan"]}}`.
+/// Error API terpadu dari `ErrorResponse` spec (PLAN-01 §7.1):
+/// `{"message": "...", "code": "KODE", "errors": {"field": ["pesan"]}, "retry_after": 30}`.
 class KlApiException implements Exception {
   const KlApiException({
     required this.kind,
@@ -49,6 +56,7 @@ class KlApiException implements Exception {
     this.statusCode,
     this.code,
     this.fieldErrors = const {},
+    this.retryAfter,
   });
 
   final KlErrorKind kind;
@@ -57,14 +65,28 @@ class KlApiException implements Exception {
   final String message;
   final int? statusCode;
 
-  /// Kode error server, mis. `BELUM_MASUK`, `DATA_TIDAK_VALID`.
+  /// Kode error server mentah (`ErrorCode` di spec), mis. `BELUM_MASUK`.
+  /// Disimpan sebagai teks agar kode baru dari server tidak membuat app gagal.
   final String? code;
 
   /// Hanya untuk 422.
   final Map<String, List<String>> fieldErrors;
 
+  /// Hanya untuk 429: dari body `retry_after` atau header `Retry-After`.
+  final Duration? retryAfter;
+
   bool get isOffline =>
       kind == KlErrorKind.offline || kind == KlErrorKind.timeout;
+
+  /// 422 karena app tidak dikenal / bertentangan dengan scope token (D-22):
+  /// `errors.app` (body) atau `errors.X-App-Id` (header). Ini bug build app,
+  /// bukan salah isian pengguna — tampilkan pesan umum, jangan di bawah isian.
+  bool get isAppConflict =>
+      kind == KlErrorKind.validation &&
+      (fieldErrors.containsKey('app') || fieldErrors.containsKey('X-App-Id'));
+
+  /// Bandingkan dengan enum hasil generate, mis. `hasCode(ErrorCode.OTP_SALAH)`.
+  bool hasCode(ErrorCode errorCode) => code == klWireName(errorCode);
 
   String? firstFieldError(String field) {
     final list = fieldErrors[field];
@@ -81,10 +103,14 @@ class KlApiException implements Exception {
     }
     if (error is SocketException) {
       return const KlApiException(
-          kind: KlErrorKind.offline, message: KlErrorMessages.offline);
+        kind: KlErrorKind.offline,
+        message: KlErrorMessages.offline,
+      );
     }
     return const KlApiException(
-        kind: KlErrorKind.unknown, message: KlErrorMessages.unknown);
+      kind: KlErrorKind.unknown,
+      message: KlErrorMessages.unknown,
+    );
   }
 
   static KlApiException fromDio(DioException e) {
@@ -94,29 +120,48 @@ class KlApiException implements Exception {
       case DioExceptionType.receiveTimeout:
       case DioExceptionType.transformTimeout:
         return const KlApiException(
-            kind: KlErrorKind.timeout, message: KlErrorMessages.timeout);
+          kind: KlErrorKind.timeout,
+          message: KlErrorMessages.timeout,
+        );
       case DioExceptionType.connectionError:
         return const KlApiException(
-            kind: KlErrorKind.offline, message: KlErrorMessages.offline);
+          kind: KlErrorKind.offline,
+          message: KlErrorMessages.offline,
+        );
       case DioExceptionType.cancel:
         return const KlApiException(
-            kind: KlErrorKind.cancelled, message: KlErrorMessages.cancelled);
+          kind: KlErrorKind.cancelled,
+          message: KlErrorMessages.cancelled,
+        );
       case DioExceptionType.badCertificate:
       case DioExceptionType.unknown:
-        if (e.error is SocketException) {
+        if (e.error is SocketException || e.error is HttpException) {
           return const KlApiException(
-              kind: KlErrorKind.offline, message: KlErrorMessages.offline);
+            kind: KlErrorKind.offline,
+            message: KlErrorMessages.offline,
+          );
         }
         return const KlApiException(
-            kind: KlErrorKind.unknown, message: KlErrorMessages.unknown);
+          kind: KlErrorKind.unknown,
+          message: KlErrorMessages.unknown,
+        );
       case DioExceptionType.badResponse:
-        return fromResponse(e.response?.statusCode, e.response?.data);
+        return fromResponse(
+          e.response?.statusCode,
+          e.response?.data,
+          retryAfterHeader: e.response?.headers.value('retry-after'),
+        );
     }
   }
 
-  static KlApiException fromResponse(int? status, Object? body) {
+  static KlApiException fromResponse(
+    int? status,
+    Object? body, {
+    String? retryAfterHeader,
+  }) {
     String? message;
     String? code;
+    int? retrySeconds;
     var fieldErrors = const <String, List<String>>{};
     if (body is Map) {
       final m = body['message'];
@@ -132,31 +177,44 @@ class KlApiException implements Exception {
                 : [entry.value.toString()],
         };
       }
+      final r = body['retry_after'];
+      if (r is num && r >= 0) retrySeconds = r.toInt();
     }
-    final (kind, fallback) = _kindFor(status);
+    retrySeconds ??= int.tryParse(retryAfterHeader?.trim() ?? '');
+
+    var (kind, fallback) = _kindFor(status);
+    if (status == 403 && code == klWireName(ErrorCode.AKUN_DINONAKTIFKAN)) {
+      kind = KlErrorKind.accountDisabled;
+      fallback = KlErrorMessages.accountDisabled;
+    }
     return KlApiException(
       kind: kind,
       message: message ?? fallback,
       statusCode: status,
       code: code,
       fieldErrors: fieldErrors,
+      retryAfter: status == 429 && retrySeconds != null
+          ? Duration(seconds: retrySeconds)
+          : null,
     );
   }
 
   static (KlErrorKind, String) _kindFor(int? status) => switch (status) {
-        401 => (KlErrorKind.unauthorized, KlErrorMessages.unauthorized),
-        403 => (KlErrorKind.forbidden, KlErrorMessages.forbidden),
-        404 => (KlErrorKind.notFound, KlErrorMessages.notFound),
-        409 => (KlErrorKind.conflict, KlErrorMessages.conflict),
-        413 => (KlErrorKind.payloadTooLarge, KlErrorMessages.payloadTooLarge),
-        422 => (KlErrorKind.validation, KlErrorMessages.validation),
-        426 => (KlErrorKind.updateRequired, KlErrorMessages.updateRequired),
-        429 => (KlErrorKind.tooManyRequests, KlErrorMessages.tooManyRequests),
-        final s? when s >= 500 => (KlErrorKind.server, KlErrorMessages.server),
-        _ => (KlErrorKind.unknown, KlErrorMessages.unknown),
-      };
+    401 => (KlErrorKind.unauthorized, KlErrorMessages.unauthorized),
+    403 => (KlErrorKind.forbidden, KlErrorMessages.forbidden),
+    404 => (KlErrorKind.notFound, KlErrorMessages.notFound),
+    409 => (KlErrorKind.conflict, KlErrorMessages.conflict),
+    410 => (KlErrorKind.expired, KlErrorMessages.expired),
+    413 => (KlErrorKind.payloadTooLarge, KlErrorMessages.payloadTooLarge),
+    422 => (KlErrorKind.validation, KlErrorMessages.validation),
+    426 => (KlErrorKind.updateRequired, KlErrorMessages.updateRequired),
+    429 => (KlErrorKind.tooManyRequests, KlErrorMessages.tooManyRequests),
+    final s? when s >= 500 => (KlErrorKind.server, KlErrorMessages.server),
+    _ => (KlErrorKind.unknown, KlErrorMessages.unknown),
+  };
 
+  /// Tidak memuat token/OTP; aman untuk log.
   @override
   String toString() =>
-      'KlApiException(${kind.name}, status: $statusCode, code: $code, message: $message)';
+      'KlApiException(${kind.name}, status: $statusCode, code: $code)';
 }

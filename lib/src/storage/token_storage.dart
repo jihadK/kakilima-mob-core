@@ -11,8 +11,8 @@ abstract interface class TokenStorage {
 /// dengan cache di memori agar tidak membaca storage tiap request.
 class SecureTokenStorage implements TokenStorage {
   SecureTokenStorage({FlutterSecureStorage? storage, this.key = defaultKey})
-      // Bawaan v11: AES-GCM dengan kunci terbungkus Android Keystore.
-      : _storage = storage ?? const FlutterSecureStorage();
+    // Bawaan v11: AES-GCM dengan kunci terbungkus Android Keystore.
+    : _storage = storage ?? const FlutterSecureStorage();
 
   static const defaultKey = 'kl_access_token';
 

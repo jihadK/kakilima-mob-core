@@ -14,19 +14,25 @@ Butuh **Flutter 3.50.x stable / Dart 3.14** (`environment.sdk ^3.14.0`). Materia
 | Folder | Isi |
 |---|---|
 | `lib/src/theme/` | Tema "Gerobak Hangat" dari `doc/uiux/DESIGN_SYSTEM.md`: `KlPalette`, `KlSpacing`, `KlRadius`, `KlTapSize`, `KlTypography` (Plus Jakarta Sans), `KlStatusTone` (warna badge STATUS_FLOW §6), `ThemeExtension` `KlColors` & `KlMetrics`, dan `KlTheme.buyer()` / `KlTheme.merchant()` (teks dasar 18, tombol >= 64, tepi 16) beserta varian gelap |
-| `lib/src/config/` | `KlEnv` (dari `--dart-define` + flavor), `KlClientInfo`, `loadKlClientInfo()` (versi app via package_info_plus, zona IANA via flutter_timezone) |
-| `lib/src/network/` | `createKlDio()` + interceptor header (`Accept`, `X-App-Version`, `X-App-Platform`, `X-Timezone`), token Bearer, pemetaan error |
+| `lib/src/config/` | `KlEnv` (dari `--dart-define` + flavor), `KlClientInfo` (app, versi, platform, zona, install id), `loadKlClientInfo()`, `KlAppConfig` + `KlAppConfigRepository` (E10, cache di SharedPreferences) |
+| `lib/src/network/` | `createKlDio()` + interceptor header (`Accept`, `X-App-Id`, `X-App-Version`, `X-App-Platform`, `X-Timezone`, `X-Install-Id`), token Bearer (dilewati untuk endpoint publik), pemetaan error + callback 426 / akun dinonaktifkan. Tanpa log interceptor (token/OTP tidak pernah dicatat) |
 | `lib/src/storage/` | `TokenStorage` — `SecureTokenStorage` (flutter_secure_storage) & `MemoryTokenStorage` (test) |
-| `lib/src/error/` | `KlApiException` + `KlErrorKind` dari format error PLAN-01 §7.1 (`message`, `code`, `errors`) |
+| `lib/src/error/` | `KlApiException` + `KlErrorKind` dari format error PLAN-01 §7.1 (`message`, `code`, `errors`, `retry_after` / header `Retry-After`, konflik app 422) |
 | `lib/src/models/` | `PageMeta`, `ApiPage<T>`, `unwrapData()` untuk pembungkus `{"data": …, "meta": …}` |
-| `lib/src/widgets/` | `KlBigButton` (64/72dp, ikon + teks), `KlStatusBadge`, `KlHeroBackground`, `KlCartIllustration` |
+| `lib/src/widgets/` | `KlBigButton`, `KlStatusBadge`, `KlHeroBackground`, `KlCartIllustration`, `KlAppLogo` / `KlBrandRow` / `KlBigIcon`, `KlBanner` / `KlOfflineBar` / `KlStateMessage` |
+| `lib/src/screens/` | Layar bersama: H01 splash (`KlSplashScreen`, memanggil E10), H13 perbarui aplikasi, H02 masuk nomor HP, H03 kode OTP (UI) |
+| `lib/src/startup/` | `klStartupProvider` (E10 saat app dibuka → siap / wajib perbarui) |
+| `lib/src/util/` | `KlPhone` (aturan nomor sama dengan backend), `KlAppVersion` |
+| `lib/l10n/` | Teks bersama (`core_id.arb` → `KlLocalizations`); app wajib mendaftarkan `KlLocalizations.delegate` |
+| `lib/testing.dart` | Khusus test: `FakeAdapter` / `FakeReply` (dio tanpa server), `klLoadTestFonts()` |
 | `lib/src/format/` | `formatRupiah()` → `Rp12.000` |
-| `lib/src/api/` | Tempat klien API hasil **openapi-generator `dart-dio`** (belum di-generate) |
+| `lib/src/api/` | `createKlApi()` + ekspor `kakilima_api` |
+| `packages/kakilima_api/` | Klien **openapi-generator `dart-dio`** hasil generate — **jangan diedit manual** |
 | `lib/src/providers.dart` | Provider Riverpod 3: `klEnvProvider`, `klClientInfoProvider`, `tokenStorageProvider`, `dioProvider`, `klSessionExpiredProvider` |
 | `assets/fonts/plus_jakarta_sans/` | Plus Jakarta Sans 400/500/600/700/800 (TTF statis dari github.com/tokotype/PlusJakartaSans) + `OFL.txt` |
 | `assets/illustrations/` | Salinan `doc/uiux/assets/ilustrasi-gerobak.svg` |
 
-Model ditulis manual (tanpa freezed/json_serializable) karena model API nanti dihasilkan dari spec OpenAPI.
+Model API (`kakilima_api`) di-generate dari spec; model di `lib/src/models/` hanya pembungkus umum.
 
 ## Font
 
@@ -47,9 +53,13 @@ Dibaca saat kompilasi app (bukan di paket ini), tanpa kredensial:
 
 ```dart
 WidgetsFlutterBinding.ensureInitialized();
-final clientInfo = await loadKlClientInfo();
+final prefs = await SharedPreferences.getInstance();
+final clientInfo = await loadKlClientInfo(app: AppId.CUSTOMER, prefs: prefs);
 runApp(ProviderScope(
-  overrides: [klClientInfoProvider.overrideWithValue(clientInfo)],
+  overrides: [
+    klPrefsProvider.overrideWithValue(prefs),
+    klClientInfoProvider.overrideWithValue(clientInfo),
+  ],
   child: const MyApp(),
 ));
 ```
@@ -81,6 +91,17 @@ dependency_overrides:
   kakilima_core:
     path: ../kakilima-mob-core
 ```
+
+## Generate klien API
+
+Sumber: `web/kakilima/openapi/openapi.yaml` (spec-first). Butuh Node.js (npx), **JDK 17+** (dicari di `JAVA_HOME` atau `C:/Program Files/Java/jdk-17|21`), dan Dart/Flutter.
+
+```bash
+tool/generate_api.sh                 # bawaan: ../../web/kakilima/openapi/openapi.yaml
+tool/generate_api.sh path/ke/openapi.yaml
+```
+
+Skrip menghapus & membuat ulang `packages/kakilima_api` (openapi-generator 7.29.0, dikunci di `openapitools.json`; built_value), menjalankan `build_runner`, lalu menulis versi spec ke `packages/kakilima_api/.openapi-generator/SPEC_VERSION`. Hasil generate (termasuk `.g.dart`) di-commit. Bila kontrak perlu berubah, ubah spec (kl-api) lalu generate ulang.
 
 ## Perintah
 

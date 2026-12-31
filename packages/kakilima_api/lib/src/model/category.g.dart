@@ -1,0 +1,131 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'category.dart';
+
+// **************************************************************************
+// BuiltValueGenerator
+// **************************************************************************
+
+class _$Category extends Category {
+  @override
+  final int id;
+  @override
+  final String name;
+  @override
+  final String slug;
+  @override
+  final String iconUrl;
+
+  factory _$Category([void Function(CategoryBuilder)? updates]) =>
+      (CategoryBuilder()..update(updates))._build();
+
+  _$Category._(
+      {required this.id,
+      required this.name,
+      required this.slug,
+      required this.iconUrl})
+      : super._();
+  @override
+  Category rebuild(void Function(CategoryBuilder) updates) =>
+      (toBuilder()..update(updates)).build();
+
+  @override
+  CategoryBuilder toBuilder() => CategoryBuilder()..replace(this);
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(other, this)) return true;
+    return other is Category &&
+        id == other.id &&
+        name == other.name &&
+        slug == other.slug &&
+        iconUrl == other.iconUrl;
+  }
+
+  @override
+  int get hashCode {
+    var _$hash = 0;
+    _$hash = $jc(_$hash, id.hashCode);
+    _$hash = $jc(_$hash, name.hashCode);
+    _$hash = $jc(_$hash, slug.hashCode);
+    _$hash = $jc(_$hash, iconUrl.hashCode);
+    _$hash = $jf(_$hash);
+    return _$hash;
+  }
+
+  @override
+  String toString() {
+    return (newBuiltValueToStringHelper(r'Category')
+          ..add('id', id)
+          ..add('name', name)
+          ..add('slug', slug)
+          ..add('iconUrl', iconUrl))
+        .toString();
+  }
+}
+
+class CategoryBuilder implements Builder<Category, CategoryBuilder> {
+  _$Category? _$v;
+
+  int? _id;
+  int? get id => _$this._id;
+  set id(int? id) => _$this._id = id;
+
+  String? _name;
+  String? get name => _$this._name;
+  set name(String? name) => _$this._name = name;
+
+  String? _slug;
+  String? get slug => _$this._slug;
+  set slug(String? slug) => _$this._slug = slug;
+
+  String? _iconUrl;
+  String? get iconUrl => _$this._iconUrl;
+  set iconUrl(String? iconUrl) => _$this._iconUrl = iconUrl;
+
+  CategoryBuilder() {
+    Category._defaults(this);
+  }
+
+  CategoryBuilder get _$this {
+    final $v = _$v;
+    if ($v != null) {
+      _id = $v.id;
+      _name = $v.name;
+      _slug = $v.slug;
+      _iconUrl = $v.iconUrl;
+      _$v = null;
+    }
+    return this;
+  }
+
+  @override
+  void replace(Category other) {
+    _$v = other as _$Category;
+  }
+
+  @override
+  void update(void Function(CategoryBuilder)? updates) {
+    if (updates != null) updates(this);
+  }
+
+  @override
+  Category build() => _build();
+
+  _$Category _build() {
+    final _$result = _$v ??
+        _$Category._(
+          id: BuiltValueNullFieldError.checkNotNull(id, r'Category', 'id'),
+          name:
+              BuiltValueNullFieldError.checkNotNull(name, r'Category', 'name'),
+          slug:
+              BuiltValueNullFieldError.checkNotNull(slug, r'Category', 'slug'),
+          iconUrl: BuiltValueNullFieldError.checkNotNull(
+              iconUrl, r'Category', 'iconUrl'),
+        );
+    replace(_$result);
+    return _$result;
+  }
+}
+
+// ignore_for_file: deprecated_member_use_from_same_package,type=lint

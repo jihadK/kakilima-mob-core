@@ -8,13 +8,17 @@
 typedef JsonMap = Map<String, dynamic>;
 
 class PageMeta {
-  const PageMeta({required this.page, required this.perPage, required this.total});
+  const PageMeta({
+    required this.page,
+    required this.perPage,
+    required this.total,
+  });
 
   factory PageMeta.fromJson(JsonMap json) => PageMeta(
-        page: (json['page'] as num?)?.toInt() ?? 1,
-        perPage: (json['per_page'] as num?)?.toInt() ?? 20,
-        total: (json['total'] as num?)?.toInt() ?? 0,
-      );
+    page: (json['page'] as num?)?.toInt() ?? 1,
+    perPage: (json['per_page'] as num?)?.toInt() ?? 20,
+    total: (json['total'] as num?)?.toInt() ?? 0,
+  );
 
   final int page;
   final int perPage;

@@ -1,5 +1,7 @@
 import 'package:flutter/services.dart' show appFlavor;
 
+import '../api/kl_api.dart';
+
 /// Lingkungan aplikasi.
 enum KlFlavor { dev, prod }
 
@@ -40,7 +42,8 @@ class KlEnv {
     final uri = Uri.tryParse(apiBaseUrl);
     if (uri == null || !uri.hasScheme || uri.host.isEmpty) {
       throw StateError(
-          'API_BASE_URL tidak sah: "$apiBaseUrl". Isi lewat --dart-define=API_BASE_URL=...');
+        'API_BASE_URL tidak sah: "$apiBaseUrl". Isi lewat --dart-define=API_BASE_URL=...',
+      );
     }
     if (isProd && uri.scheme != 'https') {
       throw StateError('API_BASE_URL untuk prod wajib https.');
@@ -48,18 +51,34 @@ class KlEnv {
   }
 }
 
-/// Identitas klien untuk header `X-App-Version`, `X-App-Platform`, `X-Timezone`
-/// (PLAN-01 §7.1). Setiap app meng-override `klClientInfoProvider`.
+/// Identitas klien untuk header PLAN-01 §7.1 / spec: `X-App-Id`, `X-App-Version`,
+/// `X-App-Platform`, `X-Timezone`, `X-Install-Id`. Setiap app meng-override
+/// `klClientInfoProvider` dengan hasil `loadKlClientInfo()`.
 class KlClientInfo {
   const KlClientInfo({
+    required this.app,
     required this.appVersion,
     this.platform = 'android',
     this.timezone,
+    this.installId,
   });
 
+  /// App pengirim (enum hasil generate: `CUSTOMER` / `MERCHANT`).
+  final AppId app;
+
+  /// `MAJOR.MINOR.PATCH` (D-21). Nilai lain membuat server menjawab 426.
   final String appVersion;
   final String platform;
 
   /// Zona IANA HP (mis. `Asia/Makassar`). Null = header tidak dikirim.
   final String? timezone;
+
+  /// UUID acak per instalasi untuk rate limit endpoint publik (§7.1a).
+  /// Bukan id perangkat. Null = header tidak dikirim.
+  final String? installId;
+
+  /// Nilai kabel `X-App-Id` sesuai spec.
+  String get appWireName => klWireName(app);
+
+  bool get isMerchant => app == AppId.MERCHANT;
 }

@@ -66,10 +66,11 @@ class KlBigButton extends StatelessWidget {
     );
 
     final enabled = onPressed != null && !loading;
-    final textStyle = (size == KlButtonSize.xlarge
-            ? theme.textTheme.titleLarge
-            : theme.textTheme.labelLarge)
-        ?.copyWith(fontWeight: FontWeight.w800);
+    final textStyle =
+        (size == KlButtonSize.xlarge
+                ? theme.textTheme.titleLarge
+                : theme.textTheme.labelLarge)
+            ?.copyWith(fontWeight: FontWeight.w800);
 
     final content = loading
         ? SizedBox.square(
@@ -84,15 +85,18 @@ class KlBigButton extends StatelessWidget {
                 const SizedBox(width: KlSpacing.sm + 2),
               ],
               Flexible(
-                child: Text(label,
-                    maxLines: 2,
-                    textAlign: TextAlign.center,
-                    overflow: TextOverflow.ellipsis),
+                child: Text(
+                  label,
+                  maxLines: 2,
+                  textAlign: TextAlign.center,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
             ],
           );
 
-    final withShadow = enabled &&
+    final withShadow =
+        enabled &&
         (tone == KlButtonTone.primary || tone == KlButtonTone.success);
 
     return Semantics(

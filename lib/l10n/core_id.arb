@@ -1,0 +1,64 @@
+{
+  "@@locale": "id",
+
+  "splashPreparing": "Menyiapkan…",
+  "offlineTitle": "Belum tersambung internet",
+  "offlineBody": "Nyalakan data seluler atau Wi-Fi, lalu coba lagi.",
+  "offlineBar": "Tidak ada internet. Data mungkin tidak terbaru.",
+  "retry": "Coba Lagi",
+  "errorTitle": "Maaf, terjadi gangguan",
+  "back": "Kembali",
+  "close": "Tutup",
+
+  "updateTitle": "Ada versi baru",
+  "updateBody": "Perbarui dulu aplikasinya untuk melanjutkan. Hanya sebentar.",
+  "updateButton": "Perbarui",
+  "updateOpenFailed": "Play Store tidak bisa dibuka. Cari \"{appName}\" di Play Store.",
+  "@updateOpenFailed": {
+    "placeholders": {
+      "appName": {"type": "String"}
+    }
+  },
+
+  "phoneLabel": "Nomor HP",
+  "phoneHint": "Contoh: 0812 3456 7890",
+  "phoneInvalid": "Nomor HP tidak valid. Contoh: 0812 3456 7890.",
+  "sendCode": "Kirim Kode",
+  "sendingCode": "Mengirim kode…",
+  "termsPrefix": "Dengan masuk, Anda setuju dengan ",
+  "termsLink": "Syarat",
+  "termsAnd": " & ",
+  "privacyLink": "Kebijakan Privasi",
+
+  "otpTitle": "Masukkan kode",
+  "otpLead": "Kode 6 angka dikirim lewat WhatsApp ke {phone}.",
+  "@otpLead": {
+    "placeholders": {
+      "phone": {"type": "String"}
+    }
+  },
+  "otpChangeNumber": "Ganti nomor",
+  "otpAutofillHint": "Kode terisi sendiri bila pesan masuk",
+  "otpDigitLabel": "Angka kode ke-{index}",
+  "@otpDigitLabel": {
+    "placeholders": {
+      "index": {"type": "int"}
+    }
+  },
+  "otpResendIn": "Kirim ulang kode dalam {seconds} detik",
+  "@otpResendIn": {
+    "placeholders": {
+      "seconds": {"type": "int"}
+    }
+  },
+  "otpResend": "Kirim Ulang Kode",
+  "otpSendSms": "Kirim lewat SMS",
+  "loginNotConnected": "Masuk belum tersambung ke server di versi uji ini.",
+
+  "devApiInfo": "Mode dev · API: {url}",
+  "@devApiInfo": {
+    "placeholders": {
+      "url": {"type": "String"}
+    }
+  }
+}
