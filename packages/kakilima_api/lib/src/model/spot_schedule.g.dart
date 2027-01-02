@@ -15,6 +15,10 @@ class _$SpotSchedule extends SpotSchedule {
   final String start;
   @override
   final String end;
+  @override
+  final String hoursLabel;
+  @override
+  final bool crossesMidnight;
 
   factory _$SpotSchedule([void Function(SpotScheduleBuilder)? updates]) =>
       (SpotScheduleBuilder()..update(updates))._build();
@@ -23,7 +27,9 @@ class _$SpotSchedule extends SpotSchedule {
       {required this.days,
       required this.daysLabel,
       required this.start,
-      required this.end})
+      required this.end,
+      required this.hoursLabel,
+      required this.crossesMidnight})
       : super._();
   @override
   SpotSchedule rebuild(void Function(SpotScheduleBuilder) updates) =>
@@ -39,7 +45,9 @@ class _$SpotSchedule extends SpotSchedule {
         days == other.days &&
         daysLabel == other.daysLabel &&
         start == other.start &&
-        end == other.end;
+        end == other.end &&
+        hoursLabel == other.hoursLabel &&
+        crossesMidnight == other.crossesMidnight;
   }
 
   @override
@@ -49,6 +57,8 @@ class _$SpotSchedule extends SpotSchedule {
     _$hash = $jc(_$hash, daysLabel.hashCode);
     _$hash = $jc(_$hash, start.hashCode);
     _$hash = $jc(_$hash, end.hashCode);
+    _$hash = $jc(_$hash, hoursLabel.hashCode);
+    _$hash = $jc(_$hash, crossesMidnight.hashCode);
     _$hash = $jf(_$hash);
     return _$hash;
   }
@@ -59,7 +69,9 @@ class _$SpotSchedule extends SpotSchedule {
           ..add('days', days)
           ..add('daysLabel', daysLabel)
           ..add('start', start)
-          ..add('end', end))
+          ..add('end', end)
+          ..add('hoursLabel', hoursLabel)
+          ..add('crossesMidnight', crossesMidnight))
         .toString();
   }
 }
@@ -84,6 +96,15 @@ class SpotScheduleBuilder
   String? get end => _$this._end;
   set end(String? end) => _$this._end = end;
 
+  String? _hoursLabel;
+  String? get hoursLabel => _$this._hoursLabel;
+  set hoursLabel(String? hoursLabel) => _$this._hoursLabel = hoursLabel;
+
+  bool? _crossesMidnight;
+  bool? get crossesMidnight => _$this._crossesMidnight;
+  set crossesMidnight(bool? crossesMidnight) =>
+      _$this._crossesMidnight = crossesMidnight;
+
   SpotScheduleBuilder() {
     SpotSchedule._defaults(this);
   }
@@ -95,6 +116,8 @@ class SpotScheduleBuilder
       _daysLabel = $v.daysLabel;
       _start = $v.start;
       _end = $v.end;
+      _hoursLabel = $v.hoursLabel;
+      _crossesMidnight = $v.crossesMidnight;
       _$v = null;
     }
     return this;
@@ -125,6 +148,10 @@ class SpotScheduleBuilder
                 start, r'SpotSchedule', 'start'),
             end: BuiltValueNullFieldError.checkNotNull(
                 end, r'SpotSchedule', 'end'),
+            hoursLabel: BuiltValueNullFieldError.checkNotNull(
+                hoursLabel, r'SpotSchedule', 'hoursLabel'),
+            crossesMidnight: BuiltValueNullFieldError.checkNotNull(
+                crossesMidnight, r'SpotSchedule', 'crossesMidnight'),
           );
     } catch (_) {
       late String _$failedField;

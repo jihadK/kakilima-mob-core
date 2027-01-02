@@ -11,6 +11,7 @@ const ReasonGroup _$PEDAGANG_NONAKTIF =
     const ReasonGroup._('PEDAGANG_NONAKTIF');
 const ReasonGroup _$AKUN_NONAKTIF = const ReasonGroup._('AKUN_NONAKTIF');
 const ReasonGroup _$PESANAN_TOLAK = const ReasonGroup._('PESANAN_TOLAK');
+const ReasonGroup _$PRODUK_SEMBUNYI = const ReasonGroup._('PRODUK_SEMBUNYI');
 const ReasonGroup _$unknownDefaultOpenApi =
     const ReasonGroup._('unknownDefaultOpenApi');
 
@@ -24,6 +25,8 @@ ReasonGroup _$valueOf(String name) {
       return _$AKUN_NONAKTIF;
     case 'PESANAN_TOLAK':
       return _$PESANAN_TOLAK;
+    case 'PRODUK_SEMBUNYI':
+      return _$PRODUK_SEMBUNYI;
     case 'unknownDefaultOpenApi':
       return _$unknownDefaultOpenApi;
     default:
@@ -37,6 +40,7 @@ final BuiltSet<ReasonGroup> _$values =
   _$PEDAGANG_NONAKTIF,
   _$AKUN_NONAKTIF,
   _$PESANAN_TOLAK,
+  _$PRODUK_SEMBUNYI,
   _$unknownDefaultOpenApi,
 ]);
 
@@ -46,6 +50,7 @@ class _$ReasonGroupMeta {
   ReasonGroup get PEDAGANG_NONAKTIF => _$PEDAGANG_NONAKTIF;
   ReasonGroup get AKUN_NONAKTIF => _$AKUN_NONAKTIF;
   ReasonGroup get PESANAN_TOLAK => _$PESANAN_TOLAK;
+  ReasonGroup get PRODUK_SEMBUNYI => _$PRODUK_SEMBUNYI;
   ReasonGroup get unknownDefaultOpenApi => _$unknownDefaultOpenApi;
   ReasonGroup valueOf(String name) => _$valueOf(name);
   BuiltSet<ReasonGroup> get values => _$values;
@@ -64,6 +69,7 @@ class _$ReasonGroupSerializer implements PrimitiveSerializer<ReasonGroup> {
     'PEDAGANG_NONAKTIF': 'PEDAGANG_NONAKTIF',
     'AKUN_NONAKTIF': 'AKUN_NONAKTIF',
     'PESANAN_TOLAK': 'PESANAN_TOLAK',
+    'PRODUK_SEMBUNYI': 'PRODUK_SEMBUNYI',
     'unknownDefaultOpenApi': 'unknown_default_open_api',
   };
   static const Map<Object, String> _fromWire = const <Object, String>{
@@ -71,6 +77,7 @@ class _$ReasonGroupSerializer implements PrimitiveSerializer<ReasonGroup> {
     'PEDAGANG_NONAKTIF': 'PEDAGANG_NONAKTIF',
     'AKUN_NONAKTIF': 'AKUN_NONAKTIF',
     'PESANAN_TOLAK': 'PESANAN_TOLAK',
+    'PRODUK_SEMBUNYI': 'PRODUK_SEMBUNYI',
     'unknown_default_open_api': 'unknownDefaultOpenApi',
   };
 

@@ -25,7 +25,7 @@ class JelajahApi {
   const JelajahApi(this._dio, this._serializers);
 
   /// E31 Detail Lapak
-  /// Publik; respons tamu &#x3D; respons pembeli masuk (AT3-16). Profil, status, jarak, info antar, tingkat penyelesaian, &#x60;contact_available&#x60;, dan **semua** tempat mangkal tersimpan (maks. 5; urut: jadwal cocok hari ini → tempat utama → terakhir dipakai). Lapak yang tidak boleh tampil (AT3-01: belum/tidak terverifikasi, nonaktif, akun dinonaktifkan, dihapus) → 404 &#x60;TIDAK_DITEMUKAN&#x60;, sama dengan id yang tidak ada.  &#x60;lat&#x60;/&#x60;lng&#x60; opsional (dibulatkan 3 desimal, tidak disimpan/di-log, AT3-17): untuk &#x60;distance_m&#x60; (ke posisi live, atau ke tempat tersimpan terdekat bila tidak &#x60;LIVE&#x60;) dan &#x60;delivery.available_here&#x60;. Tanpa keduanya: &#x60;distance_m&#x60;, &#x60;distance_label&#x60;, &#x60;delivery.available_here&#x60; &#x3D; &#x60;null&#x60;.  Tidak ada nomor HP (hanya lewat E33). Tahap A: &#x60;presence&#x60; selalu &#x60;USUAL&#x60; / tidak &#x60;LIVE&#x60; (&#x60;status_text&#x60; \&quot;Tidak sedang berjualan\&quot;), &#x60;schedules&#x60; kosong (\&quot;Jadwal tidak tetap\&quot;).
+  /// Publik; respons tamu &#x3D; respons pembeli masuk (AT3-16). Profil, status, jarak, info antar, tingkat penyelesaian, &#x60;contact_available&#x60;, dan **semua** tempat mangkal tersimpan (maks. 5; urut: jadwal cocok hari ini → tempat utama → terakhir dipakai). Lapak yang tidak boleh tampil (AT3-01: belum/tidak terverifikasi, nonaktif, akun dinonaktifkan, dihapus) → 404 &#x60;TIDAK_DITEMUKAN&#x60;, sama dengan id yang tidak ada.  &#x60;lat&#x60;/&#x60;lng&#x60; opsional (dibulatkan 3 desimal, tidak disimpan/di-log, AT3-17): untuk &#x60;distance_m&#x60; (ke posisi live, atau ke tempat tersimpan terdekat bila tidak &#x60;LIVE&#x60;) dan &#x60;delivery.available_here&#x60;. Tanpa keduanya: &#x60;distance_m&#x60;, &#x60;distance_label&#x60;, &#x60;delivery.available_here&#x60; &#x3D; &#x60;null&#x60;.  Tidak ada nomor HP (hanya lewat E33). Tahap A: &#x60;presence&#x60; selalu &#x60;USUAL&#x60; / tidak &#x60;LIVE&#x60; (&#x60;status_text&#x60; \&quot;Tidak sedang berjualan\&quot;). Sejak 0.5.2 &#x60;schedules&#x60; berisi jadwal tempat (kosong &#x3D; \&quot;Jadwal tidak tetap\&quot;).
   ///
   /// Parameters:
   /// * [id] - Id lapak (`id` dari E30).
@@ -131,7 +131,7 @@ class JelajahApi {
   }
 
   /// E32 Katalog lapak
-  /// **Tahap B — belum diimplementasikan** (menunggu katalog PLAN-02). Sebelum itu route tidak ada (404) dan app menyembunyikan bagian Dagangan.  Publik; respons tamu &#x3D; respons pembeli masuk. Tanpa paginasi, maks. 200 produk; urut: Tersedia dulu, lalu urutan pedagang, lalu nama. Tidak memuat angka stok (AT3-21, KP3-07), produk terhapus, atau yang disembunyikan Admin. Lapak AT3-01 → 404 seperti E31.
+  /// **Tahap B — belum diimplementasikan** (menunggu katalog PLAN-02). Sebelum itu route tidak ada (404) dan app menyembunyikan bagian Dagangan.  Publik; respons tamu &#x3D; respons pembeli masuk. Tanpa paginasi, maks. 200 produk; urut: Tersedia dulu, lalu urutan pedagang, lalu nama. Tidak memuat angka stok (AT3-21, KP3-07), produk terhapus, atau yang disembunyikan Admin. Lapak AT3-01 → 404 seperti E31. Produk tanpa foto tetap tampil dengan &#x60;photo_urls: []&#x60; (KPT-136).
   ///
   /// Parameters:
   /// * [id] - Id lapak (`id` dari E30).

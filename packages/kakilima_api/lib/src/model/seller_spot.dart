@@ -18,9 +18,10 @@ part 'seller_spot.g.dart';
 /// * [address]
 /// * [landmark]
 /// * [areaLabel] - Seperti `SpotRef.area_label` (AT3-23).
-/// * [photoUrl]
+/// * [photoUrl] - Salinan publik foto tempat 640 px (`media/spots/{acak}_640.jpg`, AT2-26, KPT-158); `null` bila belum ada salinan.
 /// * [lat]
 /// * [lng]
+/// * [distanceM] - Sejak 0.5.1. Jarak kira-kira (meter, bilangan bulat) dari posisi pembeli yang sudah dibulatkan 3 desimal (AT3-17) ke tempat ini; `null` bila permintaan tanpa `lat`/`lng`.
 /// * [isCurrent] - Tempat yang sedang dipakai sesi Mangkal (`LIVE`).
 /// * [schedules]
 /// * [scheduleLabel] - Ringkasan jadwal (\"Sen–Jum 16.00–21.00\"), atau \"Jadwal tidak tetap\" bila kosong (AT3-12).
@@ -43,6 +44,7 @@ abstract class SellerSpot implements Built<SellerSpot, SellerSpotBuilder> {
   @BuiltValueField(wireName: r'area_label')
   String? get areaLabel;
 
+  /// Salinan publik foto tempat 640 px (`media/spots/{acak}_640.jpg`, AT2-26, KPT-158); `null` bila belum ada salinan.
   @BuiltValueField(wireName: r'photo_url')
   String? get photoUrl;
 
@@ -51,6 +53,10 @@ abstract class SellerSpot implements Built<SellerSpot, SellerSpotBuilder> {
 
   @BuiltValueField(wireName: r'lng')
   num get lng;
+
+  /// Sejak 0.5.1. Jarak kira-kira (meter, bilangan bulat) dari posisi pembeli yang sudah dibulatkan 3 desimal (AT3-17) ke tempat ini; `null` bila permintaan tanpa `lat`/`lng`.
+  @BuiltValueField(wireName: r'distance_m')
+  int? get distanceM;
 
   /// Tempat yang sedang dipakai sesi Mangkal (`LIVE`).
   @BuiltValueField(wireName: r'is_current')
@@ -138,6 +144,13 @@ class _$SellerSpotSerializer implements PrimitiveSerializer<SellerSpot> {
       object.lng,
       specifiedType: const FullType(num),
     );
+    yield r'distance_m';
+    yield object.distanceM == null
+        ? null
+        : serializers.serialize(
+            object.distanceM,
+            specifiedType: const FullType.nullable(int),
+          );
     yield r'is_current';
     yield serializers.serialize(
       object.isCurrent,
@@ -242,6 +255,14 @@ class _$SellerSpotSerializer implements PrimitiveSerializer<SellerSpot> {
             specifiedType: const FullType(num),
           ) as num;
           result.lng = valueDes;
+          break;
+        case r'distance_m':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType.nullable(int),
+          ) as int?;
+          if (valueDes == null) continue;
+          result.distanceM = valueDes;
           break;
         case r'is_current':
           final valueDes = serializers.deserialize(

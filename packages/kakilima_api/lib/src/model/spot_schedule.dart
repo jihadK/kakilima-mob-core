@@ -16,6 +16,8 @@ part 'spot_schedule.g.dart';
 /// * [daysLabel]
 /// * [start]
 /// * [end]
+/// * [hoursLabel] - Sejak 0.5.2. Jam siap tampil, gaya Indonesia.
+/// * [crossesMidnight] - Sejak 0.5.2. `end` ≤ `start` — selesai keesokan hari (KPT-142).
 @BuiltValue()
 abstract class SpotSchedule
     implements Built<SpotSchedule, SpotScheduleBuilder> {
@@ -31,6 +33,14 @@ abstract class SpotSchedule
 
   @BuiltValueField(wireName: r'end')
   String get end;
+
+  /// Sejak 0.5.2. Jam siap tampil, gaya Indonesia.
+  @BuiltValueField(wireName: r'hours_label')
+  String get hoursLabel;
+
+  /// Sejak 0.5.2. `end` ≤ `start` — selesai keesokan hari (KPT-142).
+  @BuiltValueField(wireName: r'crosses_midnight')
+  bool get crossesMidnight;
 
   SpotSchedule._();
 
@@ -74,6 +84,16 @@ class _$SpotScheduleSerializer implements PrimitiveSerializer<SpotSchedule> {
     yield serializers.serialize(
       object.end,
       specifiedType: const FullType(String),
+    );
+    yield r'hours_label';
+    yield serializers.serialize(
+      object.hoursLabel,
+      specifiedType: const FullType(String),
+    );
+    yield r'crosses_midnight';
+    yield serializers.serialize(
+      object.crossesMidnight,
+      specifiedType: const FullType(bool),
     );
   }
 
@@ -127,6 +147,20 @@ class _$SpotScheduleSerializer implements PrimitiveSerializer<SpotSchedule> {
             specifiedType: const FullType(String),
           ) as String;
           result.end = valueDes;
+          break;
+        case r'hours_label':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(String),
+          ) as String;
+          result.hoursLabel = valueDes;
+          break;
+        case r'crosses_midnight':
+          final valueDes = serializers.deserialize(
+            value,
+            specifiedType: const FullType(bool),
+          ) as bool;
+          result.crossesMidnight = valueDes;
           break;
         default:
           unhandled.add(key);

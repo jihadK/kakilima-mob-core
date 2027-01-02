@@ -24,6 +24,8 @@ class _$SellerSpot extends SellerSpot {
   @override
   final num lng;
   @override
+  final int? distanceM;
+  @override
   final bool isCurrent;
   @override
   final BuiltList<SpotSchedule> schedules;
@@ -44,6 +46,7 @@ class _$SellerSpot extends SellerSpot {
       this.photoUrl,
       required this.lat,
       required this.lng,
+      this.distanceM,
       required this.isCurrent,
       required this.schedules,
       required this.scheduleLabel,
@@ -68,6 +71,7 @@ class _$SellerSpot extends SellerSpot {
         photoUrl == other.photoUrl &&
         lat == other.lat &&
         lng == other.lng &&
+        distanceM == other.distanceM &&
         isCurrent == other.isCurrent &&
         schedules == other.schedules &&
         scheduleLabel == other.scheduleLabel &&
@@ -85,6 +89,7 @@ class _$SellerSpot extends SellerSpot {
     _$hash = $jc(_$hash, photoUrl.hashCode);
     _$hash = $jc(_$hash, lat.hashCode);
     _$hash = $jc(_$hash, lng.hashCode);
+    _$hash = $jc(_$hash, distanceM.hashCode);
     _$hash = $jc(_$hash, isCurrent.hashCode);
     _$hash = $jc(_$hash, schedules.hashCode);
     _$hash = $jc(_$hash, scheduleLabel.hashCode);
@@ -104,6 +109,7 @@ class _$SellerSpot extends SellerSpot {
           ..add('photoUrl', photoUrl)
           ..add('lat', lat)
           ..add('lng', lng)
+          ..add('distanceM', distanceM)
           ..add('isCurrent', isCurrent)
           ..add('schedules', schedules)
           ..add('scheduleLabel', scheduleLabel)
@@ -147,6 +153,10 @@ class SellerSpotBuilder implements Builder<SellerSpot, SellerSpotBuilder> {
   num? get lng => _$this._lng;
   set lng(num? lng) => _$this._lng = lng;
 
+  int? _distanceM;
+  int? get distanceM => _$this._distanceM;
+  set distanceM(int? distanceM) => _$this._distanceM = distanceM;
+
   bool? _isCurrent;
   bool? get isCurrent => _$this._isCurrent;
   set isCurrent(bool? isCurrent) => _$this._isCurrent = isCurrent;
@@ -181,6 +191,7 @@ class SellerSpotBuilder implements Builder<SellerSpot, SellerSpotBuilder> {
       _photoUrl = $v.photoUrl;
       _lat = $v.lat;
       _lng = $v.lng;
+      _distanceM = $v.distanceM;
       _isCurrent = $v.isCurrent;
       _schedules = $v.schedules.toBuilder();
       _scheduleLabel = $v.scheduleLabel;
@@ -219,6 +230,7 @@ class SellerSpotBuilder implements Builder<SellerSpot, SellerSpotBuilder> {
                 lat, r'SellerSpot', 'lat'),
             lng: BuiltValueNullFieldError.checkNotNull(
                 lng, r'SellerSpot', 'lng'),
+            distanceM: distanceM,
             isCurrent: BuiltValueNullFieldError.checkNotNull(
                 isCurrent, r'SellerSpot', 'isCurrent'),
             schedules: schedules.build(),

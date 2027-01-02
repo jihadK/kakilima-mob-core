@@ -6,6 +6,8 @@ import 'api/kl_api.dart';
 import 'config/kl_app_config.dart';
 import 'config/kl_env.dart';
 import 'network/kl_dio.dart';
+import 'network/kl_online.dart';
+import 'widgets/kl_photo_picker.dart';
 import 'screens/kl_update_required_screen.dart'
     show KlUrlOpener, klOpenExternal;
 import 'storage/token_storage.dart';
@@ -73,6 +75,11 @@ final dioProvider = Provider<Dio>((ref) {
         ref.read(klSessionExpiredProvider.notifier).notifyExpired(),
     onUpdateRequired: () => ref.read(klUpdateRequiredProvider.notifier).set(),
     onAccountDisabled: () => ref.read(klAccountDisabledProvider.notifier).set(),
+    extraInterceptors: [
+      KlConnectivityInterceptor(
+        (online) => ref.read(klOnlineProvider.notifier).report(online: online),
+      ),
+    ],
   );
   ref.onDispose(dio.close);
   return dio;
@@ -89,6 +96,11 @@ final klAppConfigRepositoryProvider = Provider<KlAppConfigRepository>(
     prefs: ref.watch(klPrefsProvider),
     clientInfo: ref.watch(klClientInfoProvider),
   ),
+);
+
+/// Pemilih foto kamera / galeri (diganti di test).
+final klPhotoPickerProvider = Provider<KlPhotoPickerService>(
+  (ref) => const ImagePickerPhotoService(),
 );
 
 /// Pembuka tautan luar (Google Maps, Play Store, dialer). Diganti di test.

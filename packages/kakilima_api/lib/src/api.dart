@@ -10,12 +10,14 @@ import 'package:kakilima_api/src/auth/basic_auth.dart';
 import 'package:kakilima_api/src/auth/bearer_auth.dart';
 import 'package:kakilima_api/src/auth/oauth.dart';
 import 'package:kakilima_api/src/api/jelajah_api.dart';
+import 'package:kakilima_api/src/api/lapak_api.dart';
 import 'package:kakilima_api/src/api/masuk_api.dart';
 import 'package:kakilima_api/src/api/notifikasi_api.dart';
 import 'package:kakilima_api/src/api/pendaftaran_pedagang_api.dart';
 import 'package:kakilima_api/src/api/perangkat_api.dart';
 import 'package:kakilima_api/src/api/profil_api.dart';
 import 'package:kakilima_api/src/api/referensi_api.dart';
+import 'package:kakilima_api/src/api/sesi_jualan_api.dart';
 import 'package:kakilima_api/src/api/sistem_api.dart';
 
 class KakilimaApi {
@@ -144,6 +146,12 @@ class KakilimaApi {
     return JelajahApi(dio, serializers);
   }
 
+  /// Get LapakApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  LapakApi getLapakApi() {
+    return LapakApi(dio, serializers);
+  }
+
   /// Get MasukApi instance, base route and serializer can be overridden by a given but be careful,
   /// by doing that all interceptors will not be executed
   MasukApi getMasukApi() {
@@ -178,6 +186,12 @@ class KakilimaApi {
   /// by doing that all interceptors will not be executed
   ReferensiApi getReferensiApi() {
     return ReferensiApi(dio, serializers);
+  }
+
+  /// Get SesiJualanApi instance, base route and serializer can be overridden by a given but be careful,
+  /// by doing that all interceptors will not be executed
+  SesiJualanApi getSesiJualanApi() {
+    return SesiJualanApi(dio, serializers);
   }
 
   /// Get SistemApi instance, base route and serializer can be overridden by a given but be careful,

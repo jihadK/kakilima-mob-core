@@ -18,7 +18,7 @@ part 'product.g.dart';
 /// * [priceLabel]
 /// * [unit]
 /// * [description]
-/// * [photoUrls] - Kosong → app memakai ilustrasi makanan pengganti (AT3-20).
+/// * [photoUrls] - Boleh `[]` — foto produk boleh menyusul (KPT-136); app memakai ilustrasi makanan pengganti (AT3-20).
 /// * [isAvailable]
 /// * [availabilityLabel]
 @BuiltValue()
@@ -42,7 +42,7 @@ abstract class Product implements Built<Product, ProductBuilder> {
   @BuiltValueField(wireName: r'description')
   String? get description;
 
-  /// Kosong → app memakai ilustrasi makanan pengganti (AT3-20).
+  /// Boleh `[]` — foto produk boleh menyusul (KPT-136); app memakai ilustrasi makanan pengganti (AT3-20).
   @BuiltValueField(wireName: r'photo_urls')
   BuiltList<String> get photoUrls;
 

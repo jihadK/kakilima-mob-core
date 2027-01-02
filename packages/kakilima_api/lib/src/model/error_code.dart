@@ -56,6 +56,16 @@ class ErrorCode extends EnumClass {
   static const ErrorCode NAMA_BELUM_DIISI = _$NAMA_BELUM_DIISI;
   @BuiltValueEnumConst(wireName: r'KONTAK_TIDAK_TERSEDIA')
   static const ErrorCode KONTAK_TIDAK_TERSEDIA = _$KONTAK_TIDAK_TERSEDIA;
+  @BuiltValueEnumConst(wireName: r'BELUM_BISA_JUALAN')
+  static const ErrorCode BELUM_BISA_JUALAN = _$BELUM_BISA_JUALAN;
+  @BuiltValueEnumConst(wireName: r'SESI_TIDAK_AKTIF')
+  static const ErrorCode SESI_TIDAK_AKTIF = _$SESI_TIDAK_AKTIF;
+  @BuiltValueEnumConst(wireName: r'TEMPAT_SEDANG_DIPAKAI')
+  static const ErrorCode TEMPAT_SEDANG_DIPAKAI = _$TEMPAT_SEDANG_DIPAKAI;
+  @BuiltValueEnumConst(wireName: r'BATAS_TERCAPAI')
+  static const ErrorCode BATAS_TERCAPAI = _$BATAS_TERCAPAI;
+  @BuiltValueEnumConst(wireName: r'DATA_BERUBAH')
+  static const ErrorCode DATA_BERUBAH = _$DATA_BERUBAH;
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api', fallback: true)
   static const ErrorCode unknownDefaultOpenApi = _$unknownDefaultOpenApi;
 

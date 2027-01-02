@@ -9,6 +9,7 @@ import 'package:built_value/serializer.dart';
 
 part 'reason_group.g.dart';
 
+/// `PRODUK_SEMBUNYI` (0.5.0) dipakai portal Admin untuk menyembunyikan produk (AT2-08); app tidak memanggilnya.
 class ReasonGroup extends EnumClass {
   @BuiltValueEnumConst(wireName: r'VERIFIKASI_TOLAK')
   static const ReasonGroup VERIFIKASI_TOLAK = _$VERIFIKASI_TOLAK;
@@ -18,6 +19,8 @@ class ReasonGroup extends EnumClass {
   static const ReasonGroup AKUN_NONAKTIF = _$AKUN_NONAKTIF;
   @BuiltValueEnumConst(wireName: r'PESANAN_TOLAK')
   static const ReasonGroup PESANAN_TOLAK = _$PESANAN_TOLAK;
+  @BuiltValueEnumConst(wireName: r'PRODUK_SEMBUNYI')
+  static const ReasonGroup PRODUK_SEMBUNYI = _$PRODUK_SEMBUNYI;
   @BuiltValueEnumConst(wireName: r'unknown_default_open_api', fallback: true)
   static const ReasonGroup unknownDefaultOpenApi = _$unknownDefaultOpenApi;
 

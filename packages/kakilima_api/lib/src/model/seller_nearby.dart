@@ -28,7 +28,7 @@ part 'seller_nearby.g.dart';
 /// * [category]
 /// * [sellerType]
 /// * [sellerTypeLabel]
-/// * [stallPhotoUrl] - Foto lapak (thumbnail). `null` → app memakai ilustrasi gerobak umum (AT3-20).
+/// * [stallPhotoUrl] - URL salinan publik foto lapak **160 px** (`media/stall/{acak}_160.jpg`, AT2-25/27), terpisah dari folder privat (foto KTP & asli foto lapak, KPT-158). `null` bila salinan belum ada → ilustrasi gerobak umum (AT3-20).
 /// * [presence]
 /// * [sellingStatus]
 /// * [sellingStatusLabel] - STATUS_FLOW §6. `USUAL` selalu `OFFLINE` / \"Tidak Berjualan\" (AT3-03).
@@ -64,7 +64,7 @@ abstract class SellerNearby
   @BuiltValueField(wireName: r'seller_type_label')
   String get sellerTypeLabel;
 
-  /// Foto lapak (thumbnail). `null` → app memakai ilustrasi gerobak umum (AT3-20).
+  /// URL salinan publik foto lapak **160 px** (`media/stall/{acak}_160.jpg`, AT2-25/27), terpisah dari folder privat (foto KTP & asli foto lapak, KPT-158). `null` bila salinan belum ada → ilustrasi gerobak umum (AT3-20).
   @BuiltValueField(wireName: r'stall_photo_url')
   String? get stallPhotoUrl;
 

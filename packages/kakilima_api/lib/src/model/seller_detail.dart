@@ -28,7 +28,7 @@ part 'seller_detail.g.dart';
 /// * [category]
 /// * [sellerType]
 /// * [sellerTypeLabel]
-/// * [stallPhotoUrl] - Foto lapak; `null` → ilustrasi gerobak umum (AT3-20).
+/// * [stallPhotoUrl] - URL salinan publik foto lapak **640 px** (`media/stall/{acak}_640.jpg`, AT2-25, KPT-158). `null` bila salinan belum ada → ilustrasi gerobak umum (AT3-20).
 /// * [presence] - `null` bila tidak `LIVE` dan tidak punya tempat tersimpan.
 /// * [sellingStatus]
 /// * [sellingStatusLabel]
@@ -63,7 +63,7 @@ abstract class SellerDetail
   @BuiltValueField(wireName: r'seller_type_label')
   String get sellerTypeLabel;
 
-  /// Foto lapak; `null` → ilustrasi gerobak umum (AT3-20).
+  /// URL salinan publik foto lapak **640 px** (`media/stall/{acak}_640.jpg`, AT2-25, KPT-158). `null` bila salinan belum ada → ilustrasi gerobak umum (AT3-20).
   @BuiltValueField(wireName: r'stall_photo_url')
   String? get stallPhotoUrl;
 

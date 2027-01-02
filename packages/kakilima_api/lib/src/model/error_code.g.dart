@@ -33,6 +33,12 @@ const ErrorCode _$SUDAH_TERDAFTAR_PEDAGANG =
 const ErrorCode _$NAMA_BELUM_DIISI = const ErrorCode._('NAMA_BELUM_DIISI');
 const ErrorCode _$KONTAK_TIDAK_TERSEDIA =
     const ErrorCode._('KONTAK_TIDAK_TERSEDIA');
+const ErrorCode _$BELUM_BISA_JUALAN = const ErrorCode._('BELUM_BISA_JUALAN');
+const ErrorCode _$SESI_TIDAK_AKTIF = const ErrorCode._('SESI_TIDAK_AKTIF');
+const ErrorCode _$TEMPAT_SEDANG_DIPAKAI =
+    const ErrorCode._('TEMPAT_SEDANG_DIPAKAI');
+const ErrorCode _$BATAS_TERCAPAI = const ErrorCode._('BATAS_TERCAPAI');
+const ErrorCode _$DATA_BERUBAH = const ErrorCode._('DATA_BERUBAH');
 const ErrorCode _$unknownDefaultOpenApi =
     const ErrorCode._('unknownDefaultOpenApi');
 
@@ -82,6 +88,16 @@ ErrorCode _$valueOf(String name) {
       return _$NAMA_BELUM_DIISI;
     case 'KONTAK_TIDAK_TERSEDIA':
       return _$KONTAK_TIDAK_TERSEDIA;
+    case 'BELUM_BISA_JUALAN':
+      return _$BELUM_BISA_JUALAN;
+    case 'SESI_TIDAK_AKTIF':
+      return _$SESI_TIDAK_AKTIF;
+    case 'TEMPAT_SEDANG_DIPAKAI':
+      return _$TEMPAT_SEDANG_DIPAKAI;
+    case 'BATAS_TERCAPAI':
+      return _$BATAS_TERCAPAI;
+    case 'DATA_BERUBAH':
+      return _$DATA_BERUBAH;
     case 'unknownDefaultOpenApi':
       return _$unknownDefaultOpenApi;
     default:
@@ -112,6 +128,11 @@ final BuiltSet<ErrorCode> _$values = BuiltSet<ErrorCode>(const <ErrorCode>[
   _$SUDAH_TERDAFTAR_PEDAGANG,
   _$NAMA_BELUM_DIISI,
   _$KONTAK_TIDAK_TERSEDIA,
+  _$BELUM_BISA_JUALAN,
+  _$SESI_TIDAK_AKTIF,
+  _$TEMPAT_SEDANG_DIPAKAI,
+  _$BATAS_TERCAPAI,
+  _$DATA_BERUBAH,
   _$unknownDefaultOpenApi,
 ]);
 
@@ -139,6 +160,11 @@ class _$ErrorCodeMeta {
   ErrorCode get SUDAH_TERDAFTAR_PEDAGANG => _$SUDAH_TERDAFTAR_PEDAGANG;
   ErrorCode get NAMA_BELUM_DIISI => _$NAMA_BELUM_DIISI;
   ErrorCode get KONTAK_TIDAK_TERSEDIA => _$KONTAK_TIDAK_TERSEDIA;
+  ErrorCode get BELUM_BISA_JUALAN => _$BELUM_BISA_JUALAN;
+  ErrorCode get SESI_TIDAK_AKTIF => _$SESI_TIDAK_AKTIF;
+  ErrorCode get TEMPAT_SEDANG_DIPAKAI => _$TEMPAT_SEDANG_DIPAKAI;
+  ErrorCode get BATAS_TERCAPAI => _$BATAS_TERCAPAI;
+  ErrorCode get DATA_BERUBAH => _$DATA_BERUBAH;
   ErrorCode get unknownDefaultOpenApi => _$unknownDefaultOpenApi;
   ErrorCode valueOf(String name) => _$valueOf(name);
   BuiltSet<ErrorCode> get values => _$values;
@@ -175,6 +201,11 @@ class _$ErrorCodeSerializer implements PrimitiveSerializer<ErrorCode> {
     'SUDAH_TERDAFTAR_PEDAGANG': 'SUDAH_TERDAFTAR_PEDAGANG',
     'NAMA_BELUM_DIISI': 'NAMA_BELUM_DIISI',
     'KONTAK_TIDAK_TERSEDIA': 'KONTAK_TIDAK_TERSEDIA',
+    'BELUM_BISA_JUALAN': 'BELUM_BISA_JUALAN',
+    'SESI_TIDAK_AKTIF': 'SESI_TIDAK_AKTIF',
+    'TEMPAT_SEDANG_DIPAKAI': 'TEMPAT_SEDANG_DIPAKAI',
+    'BATAS_TERCAPAI': 'BATAS_TERCAPAI',
+    'DATA_BERUBAH': 'DATA_BERUBAH',
     'unknownDefaultOpenApi': 'unknown_default_open_api',
   };
   static const Map<Object, String> _fromWire = const <Object, String>{
@@ -200,6 +231,11 @@ class _$ErrorCodeSerializer implements PrimitiveSerializer<ErrorCode> {
     'SUDAH_TERDAFTAR_PEDAGANG': 'SUDAH_TERDAFTAR_PEDAGANG',
     'NAMA_BELUM_DIISI': 'NAMA_BELUM_DIISI',
     'KONTAK_TIDAK_TERSEDIA': 'KONTAK_TIDAK_TERSEDIA',
+    'BELUM_BISA_JUALAN': 'BELUM_BISA_JUALAN',
+    'SESI_TIDAK_AKTIF': 'SESI_TIDAK_AKTIF',
+    'TEMPAT_SEDANG_DIPAKAI': 'TEMPAT_SEDANG_DIPAKAI',
+    'BATAS_TERCAPAI': 'BATAS_TERCAPAI',
+    'DATA_BERUBAH': 'DATA_BERUBAH',
     'unknown_default_open_api': 'unknownDefaultOpenApi',
   };
 

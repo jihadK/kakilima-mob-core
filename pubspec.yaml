@@ -19,6 +19,7 @@ dependencies:
   flutter_secure_storage: ^11.2.0
   flutter_svg: ^2.6.0
   flutter_timezone: ^5.1.1
+  image_picker: ^1.2.4
   intl: ^0.20.3
   kakilima_api:
     path: packages/kakilima_api

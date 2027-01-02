@@ -23,7 +23,7 @@ class PendaftaranPedagangApi {
   const PendaftaranPedagangApi(this._dio, this._serializers);
 
   /// E07 Daftar sendiri sebagai pedagang (jalur B, V2)
-  /// Akun belum punya profil pedagang dan nama sudah diisi. Hasil: &#x60;MENUNGGU_VERIFIKASI&#x60;. &#x60;timezone&#x60; lapak diisi dari header &#x60;X-Timezone&#x60; bila salah satu dari &#x60;Asia/Jakarta&#x60;, &#x60;Asia/Makassar&#x60;, &#x60;Asia/Jayapura&#x60;; selain itu &#x60;Asia/Jakarta&#x60; (AT-15). Foto JPG/PNG/WebP ≤ 5 MB, dikompres &amp; metadata EXIF dibuang di server (AT-23); KTP disimpan privat (AT-11).
+  /// Akun belum punya profil pedagang dan nama sudah diisi. Hasil: &#x60;MENUNGGU_VERIFIKASI&#x60;. &#x60;timezone&#x60; lapak diisi dari header &#x60;X-Timezone&#x60; bila salah satu dari &#x60;Asia/Jakarta&#x60;, &#x60;Asia/Makassar&#x60;, &#x60;Asia/Jayapura&#x60;; selain itu &#x60;Asia/Jakarta&#x60; (AT-15). Foto JPG/PNG/WebP ≤ 5 MB, dikompres &amp; metadata EXIF dibuang di server (AT-23); KTP disimpan privat (AT-11). Sejak 0.5.0 foto lapak (juga di E08) dibuatkan salinan publik 640/160 px di &#x60;media/stall/&#x60; (AT2-25, KPT-158), asli tetap privat; foto yang tidak bisa dibaca → 422 &#x60;errors.stall_photo&#x60; \&quot;Foto tidak bisa dibaca. Coba foto lain.\&quot; (AT2-27).
   ///
   /// Parameters:
   /// * [businessName]

@@ -60,5 +60,73 @@
     "placeholders": {
       "url": {"type": "String"}
     }
-  }
+  },
+
+  "cancel": "Batal",
+  "delete": "Hapus",
+  "save": "Simpan",
+  "saving": "Menyimpan…",
+  "done": "Selesai",
+  "needsInternet": "Butuh internet",
+  "pendingSignal": "Menunggu sinyal",
+  "availableLabel": "Tersedia",
+  "unavailableLabel": "Habis",
+  "availabilitySemanticOn": "{name}, Tersedia. Ketuk untuk tandai Habis",
+  "@availabilitySemanticOn": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "availabilitySemanticOff": "{name}, Habis. Ketuk untuk tandai Tersedia",
+  "@availabilitySemanticOff": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "adminTag": "Diubah Admin",
+  "moreFieldsTitle": "Isian lain (boleh dikosongkan)",
+  "counterMinus": "Kurangi",
+  "counterPlus": "Tambah",
+  "photoTake": "Ambil Foto",
+  "photoGallery": "Galeri",
+  "photoGalleryLong": "Pilih dari Galeri",
+  "photoUploading": "Mengunggah…",
+  "photoCameraDeniedTitle": "Kamera belum diizinkan",
+  "photoCameraDeniedBody": "Izinkan kamera di pengaturan HP, atau pakai Galeri.",
+  "photoGalleryDeniedBody": "Izinkan akses foto di pengaturan HP.",
+  "openPhoneSettings": "Buka Pengaturan HP",
+  "dayEveryday": "Setiap hari",
+  "dayWeekdays": "Sen–Jum",
+  "dayWeekend": "Sab–Min",
+  "dayShort1": "Sen",
+  "dayShort2": "Sel",
+  "dayShort3": "Rab",
+  "dayShort4": "Kam",
+  "dayShort5": "Jum",
+  "dayShort6": "Sab",
+  "dayShort7": "Min",
+  "dayLong1": "Senin",
+  "dayLong2": "Selasa",
+  "dayLong3": "Rabu",
+  "dayLong4": "Kamis",
+  "dayLong5": "Jumat",
+  "dayLong6": "Sabtu",
+  "dayLong7": "Minggu",
+  "timeStart": "Mulai",
+  "timeEnd": "Selesai",
+  "timeStartTitle": "Jam mulai",
+  "timeEndTitle": "Jam selesai",
+  "timeMinute": "Menit",
+  "timeUse": "Pakai {time}",
+  "@timeUse": {
+    "placeholders": {
+      "time": {"type": "String"}
+    }
+  },
+  "timeNextDay": "Selesai besok pagi",
+  "timeNextDayDetail": "(lewat tengah malam)",
+  "waOpen": "Buka WhatsApp",
+  "waLead": "Pesan ini akan terisi otomatis:",
+  "waUnavailable": "Nomor WhatsApp Admin belum tersedia. Coba lagi nanti.",
+  "waOpenFailed": "WhatsApp tidak bisa dibuka."
 }
